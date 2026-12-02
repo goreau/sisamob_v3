@@ -80,7 +80,14 @@ public class MyToast {
             return;
         }
 
-        long delayMillis = (duration == Toast.LENGTH_LONG) ? 3500 : 2000;
+        long delayMillis;
+        if (duration == Toast.LENGTH_SHORT) {
+            delayMillis = 1000L; // ou 2000L, conforme o padrão do seu componente
+        } else if (duration == Toast.LENGTH_LONG) {
+            delayMillis = 3500L;
+        } else {
+            delayMillis = Math.max(0L, duration); // usa o valor passado diretamente (ex.: 1000)
+        }
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             try {

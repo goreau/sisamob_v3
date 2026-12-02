@@ -201,9 +201,11 @@ public class VcOvitrampa {
 
         ArrayList<HashMap<String, String>> wordList;
         wordList = new ArrayList<HashMap<String, String>>();
-        String selectQuery = "SELECT  _id, dt_instala, dt_retira, id_ovitrampa, id_execucao, "
-                + "peri_intra, obs, agente, status, datetime(dt_insere,'localtime'), observacao FROM vc_ovitrampa where status = 0";
+        String selectQuery = "SELECT  _id, dt_instala, dt_retira, v.id_ovitrampa, id_execucao, "
+                + "peri_intra, obs, agente, status, datetime(dt_insere,'localtime'), observacao, i.id_municipio " +
+                "FROM vc_ovitrampa as v JOIN ovitrampa as i on i.id_ovitrampa=v.id_ovitrampa where v.status = 0";
         Cursor cursor = db.getWritableDatabase().rawQuery(selectQuery, null);
+
         if (cursor.moveToFirst()) {
             do {
                 HashMap<String, String> map = new HashMap<String, String>();
@@ -214,6 +216,7 @@ public class VcOvitrampa {
                 map.put("id_execucao", cursor.getString(4));
                 map.put("peri_intra", cursor.getString(5));
                 map.put("obs", cursor.getString(6));
+                map.put("id_municipio", cursor.getString(11));
                 String original = cursor.getString(7);
 
                 if (original != null) {
